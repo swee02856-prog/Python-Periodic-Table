@@ -11,27 +11,42 @@ ElementNameFont = pygame.font.Font(None, 35)
 ElementAtomicMassFont = pygame.font.Font(None, 35)
 ElementNumberFont = pygame.font.Font(None, 35)
 
-# HELIUM
-Helium = periodictable.H
-HeliumIconRect = pygame.rect.Rect((100, 50, 75, 75))
-HeliumIcon = pygame.surface.Surface((75, 75))
-HeliumIcon.fill((0, 234, 255))
-HeliumIcon.set_alpha(128)
+class Element:
+    def __init__(self, symbol, x, y, color):
+        self.element = periodictable.elements.symbol(symbol)
+        self.rect = pygame.Rect(x, y, 75, 75)
+        
+        self.icon = pygame.Surface((75, 75))
+        self.icon.fill(color)
+        self.icon.set_alpha(128)
 
-HeliumUI = pygame.surface.Surface((150, 150))
-HeliumUI.fill((0, 234, 255))
-HeliumUI.set_alpha(128)
+        self.name = self.element.name
+        self.symbol = self.element.symbol
+        self.number = self.element.number
+        self.mass = self.element.mass
+    
+    def draw(self, window):
+        mousepos = pygame.mouse.get_pos()
 
-# LITHIUM
-# Lithium = periodictable.Li
-# LithiumIconrect = pygame.rect.Rect((100, 150, 75, 75))
-# LithiumIcon = pygame.surface.Surface((75, 75))
-# LithiumIcon.fill((199, 255, 250))
-# LithiumIcon.set_alpha(128)
+        if self.rect.collidepoint(mousepos):
+            self.icon.set_alpha(255) # set transparency to element UI
+        else:
+            self.icon.set_alpha(128) # set transparency to element icon
+        
+        window.blit(self.icon, self.rect)
 
-# LithiumUI = pygame.surface.Surface((150, 150))
-# LithiumUI.fill((92, 247, 255))
-# LithiumUI.set_alpha(128)
+        SymbolText = ElementSymbolFont.render(self.symbol, True, (0, 140, 255))
+        NumberText = ElementNumberFont.render(str(self.number), True, (0, 140, 255))
+
+        window.blit(SymbolText, (self.rect.x + 10, self.rect.y + 20))
+        window.blit(NumberText, (self.rect.x + 5, self.rect.y + 5))
+
+
+Elements = [
+    Element("He", 100, 50,(0, 234, 255)),
+    Element("Li", 100, 150,(199, 255, 250)),
+    Element("Be", 100, 250,(199, 255, 250))
+]
 
 ProgramRunning = True
 while ProgramRunning:
@@ -42,22 +57,8 @@ while ProgramRunning:
 
     window.fill((255, 255, 255))
 
-    if HeliumIconRect.collidepoint(mousepos):
-        window.blit(HeliumUI, HeliumIconRect)
-        HeliumNameText = ElementNameFont.render(Helium.name, True, (0, 140, 255))
-        HeliumAtomMassText = ElementAtomicMassFont.render(str(Helium.mass), True, (0, 140, 255))
-        window.blit(HeliumNameText, (120, 140))
-        window.blit(HeliumSymbolText, (155, 100))
-        window.blit(HeliumAtomMassText, (140, 170))
-        window.blit(HeliumAtomicNumberText, HeliumIconRect)
-    else:
-        window.blit(HeliumIcon, HeliumIconRect)
-        HeliumSymbolText = ElementSymbolFont.render(Helium.symbol, True, (0, 140, 255))
-        HeliumAtomicNumberText = ElementNumberFont.render(str(Helium.number), True, (0, 140, 255))
-        window.blit(HeliumSymbolText, (120, 70))
-        window.blit(HeliumAtomicNumberText, HeliumIconRect)
-
-    # window.blit(LithiumIcon, LithiumIconrect)
+    for element in Elements:
+        element.draw(window)
 
     pygame.display.update()
 pygame.quit()
