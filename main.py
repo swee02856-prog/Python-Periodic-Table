@@ -29,7 +29,7 @@ class Element:
         self.name = self.element.name
         self.symbol = self.element.symbol
         self.number = self.element.number
-        self.mass = self.element.mass
+        self.mass = round(self.element.mass, 3)
     
     def draw(self, window):
         mousepos = pygame.mouse.get_pos()
@@ -61,15 +61,35 @@ class Element:
             window.blit(SymbolText, (self.rect.x + 30, self.rect.y + 20))
             window.blit(NumberText, (self.rect.x + 5, self.rect.y + 5))
             window.blit(MassText, (self.rect.x+3, self.rect.y+90))
-            if len(self.name) >= 9:
+            if len(self.name) >= 13:
+                window.blit(SmallerNameText, (self.rect.x + 5, self.rect.y + 60))
+            elif len(self.name) >= 9:
                 window.blit(SmallerNameText, (self.rect.x + 20, self.rect.y + 60))
             else:
-                window.blit(RegularNameText, (self.rect.x + 15, self.rect.y + 60))
+                window.blit(RegularNameText, (self.rect.x + 10, self.rect.y + 60))
 
 Elements = [
-    Element("He", 100, 50,(0, 234, 255)),
-    Element("Li", 100, 150,(199, 255, 250)),
-    Element("Be", 100, 250,(199, 255, 250))
+    Element("He", 25, 20,(0, 234, 255)),
+    Element("Li", 25, 105,(199, 255, 250)),
+    Element("Na", 25, 180, (199, 255, 250)),
+    Element("K", 25, 255, (199, 255, 250)),
+    Element("Rb", 25, 330, (199, 255, 250)),
+    Element("Cs", 25, 405, (199, 255, 250)),
+    Element("Fr", 25, 480, (199, 255, 250)),
+
+    Element("Be", 110, 105, (255, 199, 199)),
+    Element("Mg", 110, 180, (255, 199, 199)),
+    Element("Ca", 110, 255, (255, 199, 199)),
+    Element("Sr", 110, 330, (255, 199, 199)),
+    Element("Ba", 110, 405, (255, 199, 199)),
+    Element("Ra", 110, 480, (255, 199, 199)),
+
+    Element("Sc", 195, 105, (252, 227, 255)),
+    Element("Y", 195, 180, (252, 227, 255)),
+    Element("Ti", 195, 255, (252, 227, 255)),
+    Element("Zr", 195, 330, (252, 227, 255)),
+    Element("Hf", 195, 405, (252, 227, 255)),
+    Element("Rf", 195, 480, (252, 227, 255)),
 ]
 
 ProgramRunning = True
