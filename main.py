@@ -7,9 +7,12 @@ window = pygame.display.set_mode((1000, 600))
 pygame.display.set_caption("Periodic Table")
 
 ElementSymbolFont = pygame.font.Font(None, 60)
-ElementNameFont = pygame.font.Font(None, 35)
+ElementNameNormalFont = pygame.font.Font(None, 35)
+ElementNameSmallerFont = pygame.font.Font(None, 25)
 ElementAtomicMassFont = pygame.font.Font(None, 35)
 ElementNumberFont = pygame.font.Font(None, 35)
+
+clicked_element = None
 
 class Element:
     def __init__(self, symbol, x, y, color):
@@ -19,6 +22,9 @@ class Element:
         self.icon = pygame.Surface((75, 75))
         self.icon.fill(color)
         self.icon.set_alpha(128)
+
+        self.ui = pygame.Surface((120, 120))
+        self.ui.fill(color)
 
         self.name = self.element.name
         self.symbol = self.element.symbol
@@ -39,8 +45,26 @@ class Element:
         NumberText = ElementNumberFont.render(str(self.number), True, (0, 140, 255))
 
         window.blit(SymbolText, (self.rect.x + 10, self.rect.y + 20))
-        window.blit(NumberText, (self.rect.x + 5, self.rect.y + 5))
+        window.blit(NumberText, (self.rect.x + 3, self.rect.y))
 
+    def draw_ui(self, window):
+        global clicked_element
+
+        MassText = ElementAtomicMassFont.render(str(self.mass), True, (0, 140, 255))
+        RegularNameText = ElementNameNormalFont.render(self.name, True, (0, 140, 255))
+        SmallerNameText = ElementNameSmallerFont.render(self.name, True, (0, 140, 255))
+        NumberText = ElementNumberFont.render(str(self.number), True, (0, 140, 255))
+        SymbolText = ElementSymbolFont.render(self.symbol, True, (0, 140, 255))
+
+        if clicked_element == self:
+            window.blit(self.ui, self.rect)
+            window.blit(SymbolText, (self.rect.x + 30, self.rect.y + 20))
+            window.blit(NumberText, (self.rect.x + 5, self.rect.y + 5))
+            window.blit(MassText, (self.rect.x+3, self.rect.y+90))
+            if len(self.name) >= 9:
+                window.blit(SmallerNameText, (self.rect.x + 20, self.rect.y + 60))
+            else:
+                window.blit(RegularNameText, (self.rect.x + 15, self.rect.y + 60))
 
 Elements = [
     Element("He", 100, 50,(0, 234, 255)),
@@ -54,11 +78,22 @@ while ProgramRunning:
         mousepos = pygame.mouse.get_pos()
         if event.type == pygame.QUIT:
             ProgramRunning = False
+    
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            for element in Elements:
+                if element.rect.collidepoint(event.pos):
+                    if clicked_element == element:
+                        clicked_element = None
+                    else:
+                        clicked_element = element
 
     window.fill((255, 255, 255))
 
     for element in Elements:
         element.draw(window)
 
+    for element in Elements:
+        element.draw_ui(window)
+        
     pygame.display.update()
 pygame.quit()
