@@ -3,7 +3,7 @@ import pygame
 
 pygame.init()
 
-window = pygame.display.set_mode((1000, 600))
+window = pygame.display.set_mode((1200, 500))
 pygame.display.set_caption("Periodic Table")
 
 ElementSymbolFont = pygame.font.Font(None, 32)
@@ -99,11 +99,19 @@ ElementSlide1 = [
     Element("Hf", 3, 5, (252, 227, 255)),
     Element("Rf", 3, 6, (252, 227, 255)),
 
+    # Column 4B
+    Element("Ce", 3, 8, (162, 221, 222)),
+    Element("Th", 3, 9, (255, 219, 156)),
+
     # Column 5
     Element("V", 4, 3, (252, 227, 255)),
     Element("Nb", 4, 4, (252, 227, 255)),
     Element("Ta", 4, 5, (252, 227, 255)),
     Element("Db", 4, 6, (252, 227, 255)),
+
+    # Column 5B
+    Element("Pr", 4, 8, (162, 221, 222)),
+    Element("Pa", 4, 9, (255, 219, 156)),
 
     # Column 6
     Element("Cr", 5, 3, (252, 227, 255)),
@@ -111,42 +119,138 @@ ElementSlide1 = [
     Element("W", 5, 5, (252, 227, 255)),
     Element("Sg", 5, 6, (252, 227, 255)),
 
-    # Element("Mn", 365, 330, (252, 227, 255)),
-    # Element("Tc", 365, 405, (252, 227, 255)),
-    # Element("Re", 365, 480, (252, 227, 255)),
+    # Column 6B
+    Element("Nd", 5, 8, (162, 221, 222)),
+    Element("U", 5, 9, (255, 219, 156)),
 
-    # Element("Bh", 450, 105, (252, 227, 255)),
-    # Element("Fe", 450, 180, (252, 227, 255)),
-    # Element("Ru", 450, 255, (252, 227, 255)),
-    # Element("Os", 450, 330, (252, 227, 255)),
-    # Element("Hs", 450, 405, (252, 227, 255)),
-    # Element("Co", 450, 480, (252, 227, 255)),
+    # Column 7
+    Element("Mn", 6, 3, (252, 227, 255)),
+    Element("Tc", 6, 5, (252, 227, 255)),
+    Element("Re", 6, 4, (252, 227, 255)),
+    Element("Bh", 6, 6, (252, 227, 255)),
 
-    # Element("Rh", 535, 105, (252, 227, 255)),
-    # Element("Ir", 535, 180, (252, 227, 255)),
-    # Element("Ni", 535, 255, (252, 227, 255)),
-    # Element("Pd", 535, 330, (252, 227, 255)),
-    # Element("Pd", 535, 405, (252, 227, 255)),
-    # Element("Pt", 535, 480, (252, 227, 255)),
+    # Column 7B
+    Element("Pm", 6, 8, (162, 221, 222)),
+    Element("Np", 6, 9, (255, 219, 156)),
 
-    # Element("Cu", 620, 105, (252, 227, 255)),
-    # Element("Ag", 620, 180, (252, 227, 255)),
-    # Element("Au", 620, 255, (252, 227, 255)),
-    # Element("Zn", 620, 330, (252, 227, 255)),
-    # Element("Cd", 620, 405, (252, 227, 255)),
-    # Element("Hg", 620, 480, (252, 227, 255)),
+    # Column 8
+    Element("Fe", 7, 3, (252, 227, 255)),
+    Element("Ru", 7, 4, (252, 227, 255)),
+    Element("Os", 7, 5, (252, 227, 255)),
+    Element("Hs", 7, 6, (252, 227, 255)),
 
-    # Element("Mt", 705, 105, (225, 225, 225)),
-    # Element("Ds", 705, 180, (225, 225, 225)),
-    # Element("Rg", 705, 255, (225, 225, 225)),
-    # Element("Cn", 705, 330, (225, 225, 225)),
-    # Element("Nh", 705, 405, (225, 225, 225)),
-    # Element("Fl", 705, 480, (225, 225, 225)),
+    # Column 8B
+    Element("Sm", 7, 8, (162, 221, 222)),
+    Element("Pu", 7, 9, (255, 219, 156)),
 
-    # Element("Mc", 790, 105, (225, 225, 225)),
-    # Element("Lv", 790, 180, (225, 225, 225)),
-    # Element("Ts", 790, 255, (225, 225, 225)),
-    # Element("Og", 790, 330, (225, 225, 225)),
+    # Column 9
+    Element("Co", 8, 3, (252, 227, 255)),
+    Element("Rh", 8, 4, (252, 227, 255)),
+    Element("Ir", 8, 5, (252, 227, 255)),
+    Element("Mt", 8, 6, (225, 225, 225)),
+
+    # Column 9B
+    Element("Eu", 8, 8, (162, 221, 222)),
+    Element("Am", 8, 9, (255, 219, 156)),
+
+    # Column 10
+    Element("Ni", 9, 3, (252, 227, 255)),
+    Element("Pd", 9, 4, (252, 227, 255)),
+    Element("Pt", 9, 5, (252, 227, 255)),
+    Element("Ds", 9, 6, (225, 225, 225)),
+
+    # Column 10B
+    Element("Gd", 9, 8, (162, 221, 222)),
+    Element("Cm", 9, 9, (255, 219, 156)),
+
+    # Column 11
+    Element("Cu", 10, 3, (252, 227, 255)),
+    Element("Ag", 10, 4, (252, 227, 255)),
+    Element("Au", 10, 5, (252, 227, 255)),
+    Element("Rg", 10, 6, (225, 225, 225)),
+
+    # Column 11B
+    Element("Tb", 10, 8, (162, 221, 222)),
+    Element("Bk", 10, 9, (255, 219, 156)),
+
+    # Column 12
+    Element("Zn", 11, 3, (252, 227, 255)),
+    Element("Cd", 11, 4, (252, 227, 255)),
+    Element("Hg", 11, 5, (252, 227, 255)),
+    Element("Cn", 11, 6, (225, 225, 225)),
+
+    # Column 12B
+    Element("Dy", 11, 8, (162, 221, 222)),
+    Element("Cf", 11, 9, (255, 219, 156)),
+
+    # Column 13
+    Element("B", 12, 1, (255, 241, 150)),
+    Element("Al", 12, 2, (128, 255, 134)),
+    Element("Ga", 12, 3, (128, 255, 134)),
+    Element("In", 12, 4, (128, 255, 134)),
+    Element("Tl", 12, 5, (128, 255, 134)),
+    Element("Nh", 12, 6, (225, 225, 225)),
+
+    # Column 13B
+    Element("Ho", 12, 8, (162, 221, 222)),
+    Element("Es", 12, 9, (255, 219, 156)),
+
+    # Column 14
+    Element("C", 13, 1, (0, 234, 255)),
+    Element("Si", 13, 2, (255, 241, 150)),
+    Element("Ge", 13, 3, (255, 241, 150)),
+    Element("Sn", 13, 4, (128, 255, 134)),
+    Element("Pb", 13, 5, (128, 255, 134)),
+    Element("Fl", 13, 6, (225, 225, 225)),
+
+    # Column 14B
+    Element("Er", 13, 8, (162, 221, 222)),
+    Element("Fm", 13, 9, (255, 219, 156)),
+
+    # Column 15
+    Element("N", 14, 1, (0, 234, 255)),
+    Element("P", 14, 2, (0, 234, 255)),
+    Element("As", 14, 3, (255, 241, 150)),
+    Element("Sb", 14, 4, (255, 241, 150)),
+    Element("Bi", 14, 5, (128, 255, 134)),
+    Element("Mc", 14, 6, (225, 225, 225)),
+
+    # Column 15B
+    Element("Tm", 14, 8, (162, 221, 222)),
+    Element("Md", 14, 9, (255, 219, 156)),
+
+    # Column 16
+    Element("O", 15, 1, (0, 234, 255)),
+    Element("S", 15, 2, (0, 234, 255)),
+    Element("Se", 15, 3, (0, 234, 255)),
+    Element("Te", 15, 4, (255, 241, 150)),
+    Element("Po", 15, 5, (128, 255, 134)),
+    Element("Lv", 15, 6, (225, 225, 225)),
+
+    # Column 16B
+    Element("Yb", 15, 8, (162, 221, 222)),
+    Element("No", 15, 9, (255, 219, 156)),
+
+    # Column 17
+    Element("F", 16, 1, (0, 234, 255)),
+    Element("Cl", 16, 2, (0, 234, 255)),
+    Element("Br", 16, 3, (0, 234, 255)),
+    Element("I", 16, 4, (0, 234, 255)),
+    Element("At", 16, 5, (128, 255, 134)),
+    Element("Ts", 16, 6, (225, 225, 225)),
+
+    # Column 17B
+    Element("Lu", 16, 8, (162, 221, 222)),
+    Element("Lr", 16, 9, (255, 219, 156)),
+
+    # Column 18
+    Element("He", 17, 0, (255, 92, 92)),
+    Element("Ne", 17, 1, (255, 92, 92)),
+    Element("Ar", 17, 2, (255, 92, 92)),
+    Element("Kr", 17, 3, (255, 92, 92)),
+    Element("Xe", 17, 4, (255, 92, 92)),
+    Element("Rn", 17, 5, (255, 92, 92)),
+    Element("Og", 17, 6, (225, 225, 225)),
 ]
 
 ProgramRunning = True
