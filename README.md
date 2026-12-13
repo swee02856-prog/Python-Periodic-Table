@@ -20,6 +20,9 @@
 - Bohr model image for every element, (valence electrons are in orange)
 - click the same element to close it or click on another
 
+<img width="1196" height="492" alt="Screenshot_2026-12-13_11-24-21" src="https://github.com/user-attachments/assets/1a4afca8-166b-4e41-af8b-c463dd6f34f8" />
+
+
 # Requirements
 
 - Python 3.8 or newer
