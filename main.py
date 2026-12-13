@@ -2,6 +2,7 @@ import periodictable as pt
 import pygame
 
 pygame.init()
+timer = pygame.time.Clock()
 
 window = pygame.display.set_mode((1200, 500))
 pygame.display.set_caption("Periodic Table")
@@ -12,6 +13,7 @@ ElementNameSmallerFont = pygame.font.Font(None, 15)
 ElementAtomicMassFont = pygame.font.Font(None, 20)
 ElementNumberFont = pygame.font.Font(None, 18)
 ElementDescriptionFont = pygame.font.Font(None, 30)
+BiggerTextFont = pygame.font.Font(None, 64)
 
 clicked_element = None
 current_slide = 1
@@ -75,8 +77,10 @@ class Element:
                 window.blit(RegularNameText, (self.rect.x + 2, self.rect.y + 40))
         
     def draw_description(self, window):
+        BigNumberText = BiggerTextFont.render(str(self.number), True, (0, 140, 255))
         if clicked_element == self:
             wrap_text(self.description, ElementDescriptionFont, (0, 140, 255), window, 850, 250, 300)
+            window.blit(BigNumberText, (850, 50))
     
     def draw_bohr_model(self, window):
         if clicked_element == self:
