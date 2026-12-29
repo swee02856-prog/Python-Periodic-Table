@@ -76,9 +76,7 @@ pyinstaller --noconfirm --clean --onefile --windowed --add-data "assets;assets" 
 pyinstaller --noconfirm --clean --onefile --windowed --add-data "assets:assets" --collect-all periodictable --name PeriodicTable main.py
 ```
 
-The finished program appears in the `dist` folder (`PeriodicTable.exe` on Windows, `PeriodicTable` on Linux / macOS). `--collect-all periodictable` bundles the library and its data files inside the executable, and `main.py` loads `assets` through PyInstaller's extraction directory, so the executable works when run from any folder.
-
-*Note for transition metals, orange electrons show the outermost shell, which will differ from valence electron count in other types of periodic table media*
+The finished program appears in the `dist` folder. `--collect-all periodictable` bundles the library and its data files inside the executable (so the program does not crash during any point of running), and `main.py` loads `assets` through PyInstaller's extraction directory, so the executable works when run from any folder.
 
 # Credits
 
