@@ -48,17 +48,35 @@ python main.py
 
 Do this if you want to modify the file and build it without downloading from **_releases_**
 
-Install PyInstaller and build with:
+Install the requirements and PyInstaller:
 
 ```
-pip install pyinstaller
-pyinstaller --onefile --windowed --add-data "assets:assets' --collect-data
-periodictable --name PeriodicTable main.py
+pip install pygame periodictable pyinstaller
 ```
 
-***IF YOU ARE ON WINDOWS***
+Then build from the repository root.
 
-use a semicolon in the argument ```assets;assets```. The finished program will appear in the dist folder. 
+**Windows**
+```
+build.bat
+```
+
+**Linux / macOS**
+```
+bash build.sh
+```
+
+Or run PyInstaller directly:
+
+```
+# Windows
+pyinstaller --noconfirm --clean --onefile --windowed --add-data "assets;assets" --collect-all periodictable --name PeriodicTable main.py
+
+# Linux / macOS
+pyinstaller --noconfirm --clean --onefile --windowed --add-data "assets:assets" --collect-all periodictable --name PeriodicTable main.py
+```
+
+The finished program appears in the `dist` folder (`PeriodicTable.exe` on Windows, `PeriodicTable` on Linux / macOS). `--collect-all periodictable` bundles the library and its data files inside the executable, and `main.py` loads `assets` through PyInstaller's extraction directory, so the executable works when run from any folder.
 
 *Note for transition metals, orange electrons show the outermost shell, which will differ from valence electron count in other types of periodic table media*
 

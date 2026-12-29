@@ -1,0 +1,95 @@
+name: Build and Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: PeriodicTable.exe
+            artifact_path: dist/PeriodicTable.exe
+          - os: ubuntu-latest
+            artifact_name: PeriodicTable
+            artifact_path: dist/PeriodicTable
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pygame periodictable pyinstaller
+
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: build.bat
+
+      - name: Build (Linux)
+        if: runner.os == 'Linux'
+        run: bash build.sh
+
+      - name: Smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy ./dist/PeriodicTable &
+          pid=$!
+          sleep 6
+          if ! kill -0 "$pid" 2>/dev/null; then
+            wait "$pid"
+            echo "Executable exited early with status $?"
+            exit 1
+          fi
+          kill "$pid"
+          wait "$pid" || true
+          echo "Linux executable started successfully."
+
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:SDL_VIDEODRIVER = "dummy"
+          $env:SDL_AUDIODRIVER = "dummy"
+          Start-Process -FilePath ".\dist\PeriodicTable.exe" | Out-Null
+          Start-Sleep -Seconds 6
+          $running = @(Get-Process -Name "PeriodicTable" -ErrorAction SilentlyContinue)
+          if ($running.Count -eq 0) { throw "Executable exited early." }
+          $running | Stop-Process -Force
+          Write-Host "Windows executable started successfully."
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: List release files
+        run: ls -la artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true

@@ -1,5 +1,15 @@
+import os
+import sys
+
 import periodictable as pt
 import pygame
+
+
+def resource_path(relative_path):
+    """Resolve bundled resources both in development and in a PyInstaller build."""
+    base_path = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base_path, relative_path)
+
 
 pygame.init()
 timer = pygame.time.Clock()
@@ -36,7 +46,7 @@ class Element:
         self.mass = round(self.element.mass, 3)
 
         self.description = description
-        self.image = pygame.image.load(f"assets/{self.number}.png").convert_alpha()
+        self.image = pygame.image.load(resource_path(f"assets/{self.number}.png")).convert_alpha()
         self.image = pygame.transform.smoothscale(self.image, (200, 200))
     
     def draw(self, window):
@@ -246,7 +256,7 @@ Elements = [
 
     # Column 3
     Element("Sc", 2, 3, (252, 227, 255), Scandium_Description),
-    Element("Y", 2, 4, (252, 227, 255), Ytterbium_Description),
+    Element("Y", 2, 4, (252, 227, 255), Yttrium_Description),
     Element("La", 2, 5, (162, 221, 222), Lanthanum_Description),
     Element("Ac", 2, 6, (255, 219, 156), Actinium_Description),
 
@@ -254,7 +264,7 @@ Elements = [
     Element("Ti", 3, 3, (252, 227, 255), Titanium_Description),
     Element("Zr", 3, 4, (252, 227, 255), Zirconium_Description),
     Element("Hf", 3, 5, (252, 227, 255), Hafnium_Description),
-    Element("Rf", 3, 6, (252, 227, 255), Ruthenium_Description),
+    Element("Rf", 3, 6, (252, 227, 255), Rutherfordium_Description),
 
     # Column 4B
     Element("Ce", 3, 8, (162, 221, 222), Cerium_Description),
