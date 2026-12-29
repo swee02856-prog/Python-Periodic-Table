@@ -54,19 +54,7 @@ Install the requirements and PyInstaller:
 pip install pygame periodictable pyinstaller
 ```
 
-Then build from the repository root.
-
-**Windows**
-```
-build.bat
-```
-
-**Linux / macOS**
-```
-bash build.sh
-```
-
-Or run PyInstaller directly:
+run PyInstaller directly:
 
 ```
 # Windows
