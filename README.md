@@ -22,6 +22,10 @@
 
 <img width="1196" height="492" alt="Screenshot_2026-12-13_11-24-21" src="https://github.com/user-attachments/assets/1a4afca8-166b-4e41-af8b-c463dd6f34f8" />
 
+# Why I made this
+
+I created this as a short hobby project as my chemistry classes started forcing us to study the periodic table, I wanted to both learn the periodic table through coding and by this way I would not have to bore myself studying on paper.
+
 
 # Requirements
 
